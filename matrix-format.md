@@ -18,3 +18,13 @@
   * CPU行列のバッファは外から触れるようにして、これをIOの口にする
   * CPU行列のみ、Arrayへの変換などの実体データを必要とする変換メソッドを実装。GPU版は同期的にデータが得られないのでエラーにしてしまう
   * WebGPUがない環境のために、擬似GPU行列クラスを用意しておき、計算はCPUで行われるものの、asyncなどの挙動はGPU行列とおなじにする
+
+使用側イメージ
+
+````
+var mat_cpu = $M.zeros([2, 3]);
+var mat_gpu = $M.gpu.toGPU(mat_cpu);
+var mat_cpu_2 = await $M.gpu.toCPU(mat_gpu);
+````
+
+計算関数追加側イメージ
