@@ -18,3 +18,21 @@ fc-reluの構造を処理することを考える。
 2. safari上でMetalカーネルレベルの融合
 3. 実行時に最終的なパラメータ当てはめ
 
+# 実装予定レイヤー
+* fully-connected
+* convolution
+* ReLU
+* sigmoid
+* scaling (Batch Normalizationを変換)
+* deconvolution
+* concatenation
+
+# モデルの計算グラフへの変換
+ChainerやCaffeのモデルを計算グラフ表現に変換する。
+
+テスト専用なので(勾配を考える必要はないため)、隠れ層の値とウェイトは別の名前空間を持つと考えてよいだろう。ウェイトはネットワーク構造とともに配布する必要がある一方、隠れ層のデータはそうではない。隠れ層の値、ウェイトにそれぞれ数値でIDを振る。
+「レイヤーの種類・パラメータ・使用するウェイト・入力ID・出力ID」を要素として全レイヤーを変換する。またウェイトはレイヤー毎に定められた形式(行や列の方向)にしたがって行列として吐き出す。レイヤー情報およびDNN全体の入出力がどの行列なのかの情報をまとめる。
+
+batch normalizationは、chainerモデルだと平均mu・分散sigma・スケールgamma・バイアスbetaがそれぞれ別になっている。テスト専用の場合、これらは統合して計算を減らすことが可能。
+> y = (x - mu) / sigma * gamma + beta
+> y = x * (gamma / sigma) + (beta - mu / sigma)
