@@ -1,6 +1,7 @@
 MNISTデータを識別できる最小限の実装を行う
 
-構造 input(784)-fc(32)-relu-fc(10)-argmax
+構造 input(784)-fc(100)-relu-fc(100)-relu-fc(10)-argmax
+(Chainer 1.21のサンプルで、中間層を100chにして学習したモデルをそのまま利用する)
 
 必要機能
 * データセットの読み込み
