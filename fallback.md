@@ -10,10 +10,13 @@ frontendからの計算グラフを素直にJavaScriptコードにするbackend�
 - outputs: 変数名リスト
 - batch_size: batch_size
 - exec_infos: カーネルリスト
-- kernel_source: カーネルソース(eval)
+- kernel_source: カーネルソース(eval用)
+- weights: ウェイト名とサイズリスト
+- variables: 変数名とサイズリスト
 
 exec_info
 - inputs: 入力変数名リスト
 - outputs: 出力変数名リスト
 - weights: ウェイト名リスト
 - entry_func_name: 関数名
+- func_option: 関数パラメータ(dict)
