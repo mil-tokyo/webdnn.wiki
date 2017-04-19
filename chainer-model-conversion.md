@@ -13,7 +13,7 @@ import chainer.computational_graph
 link=chainer.links.model.vision.resnet.ResNet50Layers()
 data=np.random.rand(1, 3, 224, 224).astype(np.float32)#dummy image
 prob=link(data)["prob"]#Variable (1, 1000)
-graph=chainer.computational_graph.build_computational_graph(prob)
+graph=chainer.computational_graph.build_computational_graph([prob])
 graph.nodes
 # [ <variable at 0x7efcb43efda0>,
 #  <chainer.functions.activation.relu.ReLU at 0x7efcb43efdd8>,
