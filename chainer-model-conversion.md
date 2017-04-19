@@ -34,7 +34,21 @@ nodes, edgesがグラフに関与するVariable, Functionインスタンスへ�
 
 ノードはVariableまたはFunction。 isinstance(n, chainer.functions.math.basic_math.Add) のようにして型を識別し、固有のプロパティを読んで(Convolution2Dならカーネルサイズなど)、変数オブジェクトまたはレイヤーオブジェクトを生成する。変数はChainerでは(n,c,h,w)の形のはずなのでそれに従ってAttributeを付加する。ウェイトだとAttributeが違う。
 
+4次元variableを受け取るlinear layerは、h,w,cのどちらがmajorなのかを明示するためweightを同様に4次元に変換する。
+
 # データオーダーの変更
 計算速度の最適化の都合上、chainerのvariableのオーダーからは変更したい。他のフレームワークからのモデル移植でも同じ問題が生じるので、グラフの機構としてデータオーダー変更機構を設けたい。
 
 Variableのオーダーを変える場合は、ConstantVariableなら中身も転置する。レイヤーは、Channelwiseといったときにどの軸なのかをaxisインスタンス変数で意味的に指定することとした。
+
+# レイヤー変換
+Chainerのレイヤー(Function)をGraphのNode(Operator)に変換する。1つのレイヤーが複雑な機能を持つ場合、後で最適化する前提で分解する場合もある。
+普段明示的にかかないレイヤーも存在するので注意。x+yがchainer.functions.math.basic_math.Addというfunctionになっているなどの事例がある。
+
+|Chainer (chainer.functions.*)|Graph|備考|
+|---|---|---|
+|math.basic_math.Add|ElementwiseSum||
+|normalization.batch_normalization.BatchNormalizationFunction|Scale, Bias||
+|connection.convolution_2d.Convolution2DFunction|Convolution2D, Bias|Biasがない場合あり|
+|connection.linear.LinearFunction|Linear, Bias|Biasがない場合あり|
+
