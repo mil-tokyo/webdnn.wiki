@@ -45,10 +45,15 @@ Variableのオーダーを変える場合は、ConstantVariableなら中身も�
 Chainerのレイヤー(Function)をGraphのNode(Operator)に変換する。1つのレイヤーが複雑な機能を持つ場合、後で最適化する前提で分解する場合もある。
 普段明示的にかかないレイヤーも存在するので注意。x+yがchainer.functions.math.basic_math.Addというfunctionになっているなどの事例がある。
 
-|Chainer (chainer.functions.*)|Graph|備考|
-|---|---|---|
-|math.basic_math.Add|ElementwiseSum||
-|normalization.batch_normalization.BatchNormalizationFunction|Scale, Bias||
+|Chainer (chainer.functions.*)|パラメータ|Graph|備考|
+|---|---|---|---|
+|math.basic_math.Add||ElementwiseSum||
+|normalization.batch_normalization.BatchNormalizationFunction||Scale, Bias|Chainerでは5入力(input, gamma, beta, mean, var)、最後の2つは名無しではあるもののウェイトとして扱う必要あり|
 |connection.convolution_2d.Convolution2DFunction|Convolution2D, Bias|Biasがない場合あり|
 |connection.linear.LinearFunction|Linear, Bias|Biasがない場合あり|
+|array.reshape.Reshape|shape|Reshape|実際のデータへの操作がないパターンのみ対応|
 
+Reshapeレイヤーが存在する。これは特定のデータオーダーを想定して形を定義しているので、要注意。
+chainer.links.model.vision.resnet では、(n, 2048, 1, 1)を(n, 2048)に書き換えているだけなので、あまり問題にはならない。任意の入出力データで一般化するのは少し難しい。「入力を(n,c,h,w)オーダーだとみなしたときに(1, 2048)に変換」というようなパラメータを保持する必要がある。backendでは実際にサンプルとして利用する組み合わせのみ対応すれば良い。
+input: (x, 1, 1, y) of OrderNHWC, parameters: [assume input=OrderNCHW, output=OrderNC, reshape=(x, y)], output: (x, y)
+という状況においてNOPを出力するという実装にだけなっていればよい。メモリ上のtransposeが発生するパターンは当面起きないと想定する。
