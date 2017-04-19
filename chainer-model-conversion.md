@@ -29,3 +29,7 @@ graph.dump()
 
 nodes, edgesがグラフに関与するVariable, Functionインスタンスへの参照を持っている。これらをたどることで、計算グラフを操作できる。固定のウェイトもVariable型で与えられる。VariableのnameがNoneでなければウェイトであると考えてよい(公式マニュアルに書いてあるかは不明)。名前がなくて、どこからも生成されないVariableは入力変数ということになる。
 
+# グラフ変換
+グラフのノード・エッジをたどって自前の内部表現への変換を行う。
+
+ノードはVariableまたはFunction。 isinstance(n, chainer.functions.math.basic_math.Add) のようにして型を識別し、固有のプロパティを読んで(Convolution2Dならカーネルサイズなど)、変数オブジェクトまたはレイヤーオブジェクトを生成する。変数はChainerでは(n,c,h,w)の形のはずなのでそれに従ってAttributeを付加する。ウェイトだとAttributeが違う。
