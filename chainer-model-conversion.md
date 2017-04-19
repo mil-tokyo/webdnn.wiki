@@ -33,3 +33,6 @@ nodes, edgesがグラフに関与するVariable, Functionインスタンスへ�
 グラフのノード・エッジをたどって自前の内部表現への変換を行う。
 
 ノードはVariableまたはFunction。 isinstance(n, chainer.functions.math.basic_math.Add) のようにして型を識別し、固有のプロパティを読んで(Convolution2Dならカーネルサイズなど)、変数オブジェクトまたはレイヤーオブジェクトを生成する。変数はChainerでは(n,c,h,w)の形のはずなのでそれに従ってAttributeを付加する。ウェイトだとAttributeが違う。
+
+# データオーダーの変更
+計算速度の最適化の都合上、chainerのvariableのオーダーからは変更したい。他のフレームワークからのモデル移植でも同じ問題が生じるので、グラフの機構としてデータオーダー変更機構を設けたい。
