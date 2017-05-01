@@ -6,3 +6,5 @@ Caffeのモデルを使えるようにするシステム
 http://docs.chainer.org/en/stable/reference/caffe.html
 
 CaffeFunctionクラスをベースに、webdnn用に必要な機能を実装していく。
+
+CaffeNet (AlexNet)ぐらいは変換できて欲しいので、単純でいいからLocalResponseNormalization layerは実装する。実はChainerにはグループありのconvolutionがないのだが、これはchainer内の変換機能で結合がない部分を0で埋められてdenseなconvolutionに置換されている。
