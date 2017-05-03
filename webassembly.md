@@ -20,6 +20,8 @@ cd emsdk
 ./emsdk activate sdk-incoming-64bit binaryen-master-64bit
 ```
 
+インストール時は、pythonコマンドで立ち上がるpythonが2.7系である必要があるようだ。インストール後にemccコマンドを叩くだけならpythonが3系になっていても問題ない。
+
 シェルに環境変数を設定
 ```
 source ./emsdk_env.sh
