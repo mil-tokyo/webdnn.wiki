@@ -20,7 +20,7 @@ cd emsdk
 ./emsdk activate sdk-incoming-64bit binaryen-master-64bit
 ```
 
-インストール時は、pythonコマンドで立ち上がるpythonが2.7系である必要があるようだ。インストール後にemccコマンドを叩くだけならpythonが3系になっていても問題ない。
+pythonコマンドで立ち上がるpythonが2.7系である必要があるようだ。
 
 シェルに環境変数を設定
 ```
@@ -34,3 +34,6 @@ source ./emsdk_env.sh
 ```
 ../../src/graph_builder/scripts/compile_webassembly.sh output/kernels_webassembly.c
 ```
+
+# コンパイル処理
+graph_builderはpython3系で動く一方、emccはpython2系が必要で、graph_builderからemccを呼び出すのに支障がある。
