@@ -28,3 +28,9 @@ source ./emsdk_env.sh
 ```
 
 この状態だとemccコマンドが使える。
+
+# MNISTサンプル
+
+```
+../../src/graph_builder/scripts/compile_webassembly.sh output/kernels_webassembly.c
+```
