@@ -46,22 +46,18 @@ export CPLUS_INCLUDE_PATH=$PWD/eigen-eigen-67e894c6cd8f
 ( CPLUS_INCLUDE_PATH/Eigen にインクルードすべきファイルが存在している状態にする)
 
 # MNISTサンプル
-graph_builderはpython3系で動く一方、emccはpython2系が必要で、graph_builderからemccを呼び出すのに支障がある。
+`emsdk.sh`を実行すると、環境変数に`/usr/bin`が入ることによりシステムのpythonコマンド(2.7)が動くようになっている。`python2`コマンドで2系のpythonが起動する環境での実行が必要。
 
-python3.6が有効なシェルで
+pyenvを使うなら
 ```
-python convert.py fc --backend webassembly
+PATH=$HOME/.pyenv/shims
 ```
-
-実行すると、
+としてpyenvのpythonを有効にして、
 ```
-Compile with
-../../src/graph_builder/scripts/compile_webassembly.sh output/kernels_webassembly.cpp 17825792
+pyenv local 2.7.6 3.6.0
 ```
-というようなメッセージが表示されるので、それに従いem++が有効なシェルで
+でpython2コマンドで2系、python3コマンドで3系が動くようにする。
 
 ```
-../../src/graph_builder/scripts/compile_webassembly.sh output/kernels_webassembly.cpp 17825792
+python3 convert.py fc --backend webassembly
 ```
-
-これでコンパイルがなされる。第2引数の数値は、確保するメモリの量を表す。
