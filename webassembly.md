@@ -46,6 +46,14 @@ export CPLUS_INCLUDE_PATH=$PWD/eigen-eigen-67e894c6cd8f
 ( CPLUS_INCLUDE_PATH/Eigen にインクルードすべきファイルが存在している状態にする)
 
 # MNISTサンプル
+python2コマンドで2系、python3コマンドで3系が動く環境が必要。
+
+```
+python3 convert.py fc --backend webassembly
+```
+
+内部でem++を呼び出してwebassemblyのコンパイルまでされる。(`output/kernels_webassembly.wasm`が出力)
+
 `emsdk.sh`を実行すると、環境変数に`/usr/bin`が入ることによりシステムのpythonコマンド(2.7)が動くようになっている。`python2`コマンドで2系のpythonが起動する環境での実行が必要。
 
 pyenvを使うなら
@@ -57,7 +65,3 @@ PATH=$HOME/.pyenv/shims
 pyenv local 2.7.6 3.6.0
 ```
 でpython2コマンドで2系、python3コマンドで3系が動くようにする。
-
-```
-python3 convert.py fc --backend webassembly
-```
