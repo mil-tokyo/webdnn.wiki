@@ -62,6 +62,6 @@ PATH=$HOME/.pyenv/shims
 ```
 としてpyenvのpythonを有効にして、
 ```
-pyenv local 2.7.6 3.6.0
+pyenv local 3.6.0 2.7.6
 ```
 でpython2コマンドで2系、python3コマンドで3系が動くようにする。
