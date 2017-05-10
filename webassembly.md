@@ -65,3 +65,8 @@ PATH=$HOME/.pyenv/shims
 pyenv local 3.6.0 2.7.6
 ```
 でpython2コマンドで2系、python3コマンドで3系が動くようにする。
+
+# asm.jsとの共用
+WebAssemblyが使えない環境(IE)で、同じソースからコンパイルしたasm.jsコードにfallbackすることが可能と思われる。
+
+em++コマンドで`--separate-asm`付きでコンパイルするとヘッダ部分と計算本体を別個に出せる。 Module['wasmJSMethod']で"native-wasm,asmjs"を指定すればこれを読んでくれる？
