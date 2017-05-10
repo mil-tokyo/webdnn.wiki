@@ -12,7 +12,7 @@ tsc -p tsconfig.es5.json
 ## ユーザコードがES6+の機能を使用している場合
 babelのセットアップ
 ```
-npm install babel-cli babel-preset-es2015 babel-plugin-transform-regenerator
+npm install babel-cli babel-preset-env babel-preset-es2015 babel-plugin-transform-regenerator
 ```
 
 babelでのコードの変換
