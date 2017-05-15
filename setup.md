@@ -14,6 +14,8 @@ setuptoolsを使ってインストールさせる。
 python setup.py install
 ```
 
-これで、任意のディレクトリから`import graph_builder`が可能となる。webdnnという名前は出てこない。
+これで、任意のディレクトリから`import graph_transpiler`が可能となる。webdnnという名前は出てこない。
 
 なお、モジュール中の各ディレクトリに`__init__.py`が必要。さもないとインストール対象とみなされない。
+
+`webassembly_header.js`というファイルが必要なので、これもコピーされるようにしてある(setup.py内で定義)。
