@@ -8,3 +8,7 @@ KerasのモデルはHDF5形式で保存することができ、ネットワー�
 https://keras.io/ja/getting-started/faq/#keras-model
 
 目標は、モデルファイルをパースしてWebDNNのIRに変換すること。
+モデルフォーマットに関する網羅的資料がないので、ソースコードを参照しながら変換を行う。
+
+参考資料
+- https://github.com/fchollet/keras/issues/91
