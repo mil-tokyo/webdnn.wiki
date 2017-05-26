@@ -348,3 +348,23 @@ input layer自体は`inbound_nodes`が空
     'name': 'input_1'}
 ```
 
+# ResNet-50を変換するのに必要なレイヤー
+ResNet-50モデルのシリアライズ
+```
+from keras.applications import resnet50
+model = resnet50.ResNet50(include_top=True, weights='imagenet')
+model.save("resnet50.h5")
+```
+
+- InputLayer
+- Activation
+- Add
+- AveragePooling2D
+- BatchNormalization
+- Conv2D
+- Dense
+- Flatten
+- MaxPooling2D
+- ZeroPadding2D
+
+ZeroPadding2Dは、Conv2Dの前に置かれてpaddingを行う。特殊パターンとして、プリプロセスを行なってconv2dのpaddingに統合する。
