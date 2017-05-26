@@ -13,7 +13,17 @@ https://keras.io/ja/getting-started/faq/#keras-model
 参考資料
 - https://github.com/fchollet/keras/issues/91
 
-# モデルファイル分析
+# Sequentialモデルファイル分析
+作成したモデル(kerasのサンプル mnist_mlp.py)
+```
+model = Sequential()
+model.add(Dense(512, activation='relu', input_shape=(784,)))
+model.add(Dropout(0.2))
+model.add(Dense(512, activation='relu'))
+model.add(Dropout(0.2))
+model.add(Dense(10, activation='softmax'))
+```
+
 モデルを`model.save("mnist_mlp.h5")`という文で保存したとする。
 
 モデルを開く
