@@ -136,7 +136,11 @@ Out[39]: <HDF5 dataset "bias:0": shape (512,), type "<f4">
 # データオーダー
 fcのみの場合は単純で、データはNC(batchsize, channel)、重みはCN(in, out)。
 
-convは環境依存で少し難しい。 `keras.backend.image_data_format() == "channels_first"`の場合、データはNCHWとなる。そうでない場合、データはNHWCとなる。
+convは環境依存で少し難しい。 `keras.backend.image_data_format() == "channels_first"`の場合、データはNCHWとなる。そうでない場合、データはNHWCとなる。ウェイト自体は常にHWCNになっているようだ。
+
+現状のWebDNNの実装だと、Convolution2Dの実装において入力がどんなオーダーだろうがNHWCで出力するようになっている。しかしKerasにはデータを変えずに次元数を変えるFlattenレイヤーがあり、これが入力をNCHWだと想定していると整合性がなくなる。Flattenでメモリの並び替えを行う版を実装していない限りは、NCHWデータオーダーで学習されたモデルは受け付けられない。
+
+channels_firstで学習すると学習自体がかなり遅いので、このオプションは使われないものと想定してassertで落とすように実装。
 
 https://keras.io/layers/pooling/ などに説明があるが、channels_firstかどうかは設定ファイルにより決まる。
 学習したモデルを保存すると、関与するレイヤーには`data_format`列ができる。
