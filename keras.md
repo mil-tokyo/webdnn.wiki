@@ -328,7 +328,23 @@ Model classにより定義されたDAG状のモデルの処理
 
 Sequentialとの違い
 - レイヤーの入力が明示される
--- `'inbound_nodes': [[['conv2d_2', 0, 0, {}], ['conv2d_3', 0, 0, {}]]],`
--- [[入力変数1, 入力変数2,...]]
--- 0,0,{}でない例は不明(複数出力あるレイヤー？)
+  - `'inbound_nodes': [[['conv2d_2', 0, 0, {}], ['conv2d_3', 0, 0, {}]]],`
+  - `[[入力変数1, 入力変数2,...]]`
+  - 0,0,{}でない例は不明(複数出力あるレイヤー？)
+  - 予定外のものが来たらassertで落とす
+- input layerがある
+  - `'input_layers': [['input_1', 0, 0]],`
+- output layerが指定される
+  - `'output_layers': [['dense_1', 0, 0]]`
+
+input layer自体は`inbound_nodes`が空
+```
+{'class_name': 'InputLayer',
+    'config': {'batch_input_shape': [None, 28, 28, 1],
+     'dtype': 'float32',
+     'name': 'input_1',
+     'sparse': False},
+    'inbound_nodes': [],
+    'name': 'input_1'}
+```
 
