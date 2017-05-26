@@ -127,4 +127,8 @@ array([[-0.00165915, -0.03284929,  0.0653234 , ...,  0.06105062,
        [-0.03234245,  0.04702947, -0.00465269, ..., -0.06415169,
          0.06091896, -0.05800005]], dtype=float32)
 
+In [39]: f["model_weights/dense_1/dense_1"]["bias:0"]
+Out[39]: <HDF5 dataset "bias:0": shape (512,), type "<f4">
 ```
+
+レイヤーで注目すべき点は、class_name, activation, use_biasぐらいか。
