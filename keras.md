@@ -132,3 +132,37 @@ Out[39]: <HDF5 dataset "bias:0": shape (512,), type "<f4">
 ```
 
 レイヤーで注目すべき点は、class_name, activation, use_biasぐらいか。
+
+# データオーダー
+fcのみの場合は単純で、データはNC(batchsize, channel)、重みはCN(in, out)。
+
+convは環境依存で少し難しい。 `keras.backend.image_data_format() == "channels_first"`の場合、データはNCHWとなる。そうでない場合、データはNHWCとなる。
+
+https://keras.io/layers/pooling/ などに説明があるが、channels_firstかどうかは設定ファイルにより決まる。
+学習したモデルを保存すると、関与するレイヤーには`data_format`列ができる。
+```
+ 'config': [{'class_name': 'Conv2D',
+   'config': {'activation': 'relu',
+    'activity_regularizer': None,
+    'batch_input_shape': [None, 28, 28, 1],
+    'bias_constraint': None,
+    'bias_initializer': {'class_name': 'Zeros', 'config': {}},
+    'bias_regularizer': None,
+    'data_format': 'channels_last',
+    'dilation_rate': [1, 1],
+    'dtype': 'float32',
+    'filters': 32,
+    'kernel_constraint': None,
+    'kernel_initializer': {'class_name': 'VarianceScaling',
+     'config': {'distribution': 'uniform',
+      'mode': 'fan_avg',
+      'scale': 1.0,
+      'seed': None}},
+    'kernel_regularizer': None,
+    'kernel_size': [3, 3],
+    'name': 'conv2d_1',
+    'padding': 'valid',
+    'strides': [1, 1],
+    'trainable': True,
+    'use_bias': True}},
+```
