@@ -1,1 +1,1 @@
-Welcome to the mil-web-dnn wiki!
+Welcome to the MIL WebDNN wiki!
