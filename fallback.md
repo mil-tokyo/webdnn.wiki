@@ -1,6 +1,6 @@
 # Pure JSによるリファレンス実装
 
-frontendからの計算グラフを素直にJavaScriptコードにするbackend。結果の整合性確認に使いやすいよう、backendでの最適化は極力せずシンプルなコードを生成する。Layer.next_node により複数カーネルを連結する最適化は解除する(temporary variableを生成)。
+frontendからの計算グラフを素直にJavaScriptコードにするbackend。結果の整合性確認に使いやすいよう、backendでの最適化は極力せずシンプルなコードを生成する。
 
 ## カーネルデータ (GraphDescriptorFallback)
 
