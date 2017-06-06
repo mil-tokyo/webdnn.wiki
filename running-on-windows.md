@@ -68,5 +68,11 @@ python3 setup.py install
 を実行する。ここで、カレントディレクトリにすでに述べた`python3.bat`が必要。
 
 ## サンプルの実行
+```
+cd example/mnist
+python3 train_mnist_chainer.py
+```
 
-`example/mnist/train_mnist_chainer.py`
+カレントディレクトリにすでに述べた'python.bat`, `python3.bat`が必要。
+
+各backend用のgraph descriptorが出力される。Emscripten 1.35では、`before.js`, `load-wasm-worker.js`というファイルがカレントディレクトリに追加でできるため、手動で出力ディレクトリに移動する必要がある。
