@@ -8,6 +8,8 @@
 ## Anacondaのインストール
 https://www.continuum.io/downloads からダウンロード・インストール。パスをシステムに追加するかどうかは任意。
 
+必要に応じて、`chainer`、`keras`等のdeep learningパッケージをインストールする。Anacondaのマニュアルを参照。
+
 `python3`コマンドで、Anacondaでインストールされたpython環境(3.6.x)が起動しなければならない。そのため、カレントディレクトリにファイル`python.bat`を設置し、内容は以下のようにする。
 ```
 "C:\ProgramData\Anaconda3\python.exe" %*
@@ -47,3 +49,18 @@ em++ hello.cpp -O3 -s WASM=1 -o hello.html
 ```
 
 これで、`hello.wasm`, `hello.html`などが生成されれば正常に動作している。
+
+## graph transpilerのインストール
+Anacondaのpython環境に、graph transpilerをインストールする。
+
+webdnnをクローンしたトップディレクトリにおいて
+
+```
+python3 setup.py install
+```
+
+を実行する。ここで、カレントディレクトリにすでに述べた`python3.bat`が必要。
+
+## サンプルの実行
+
+`example/mnist/train_mnist_chainer.py`
