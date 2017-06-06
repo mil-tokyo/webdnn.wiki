@@ -8,6 +8,11 @@
 ## Anacondaのインストール
 https://www.continuum.io/downloads からダウンロード・インストール。パスをシステムに追加するかどうかは任意。
 
+`python3`コマンドで、Anacondaでインストールされたpython環境(3.6.x)が起動しなければならない。そのため、カレントディレクトリにファイル`python.bat`を設置し、内容は以下のようにする。
+```
+"C:\ProgramData\Anaconda3\python.exe" %*
+```
+
 ## Emscriptenのセットアップ
 ### インストール
 http://kripken.github.io/emscripten-site/docs/getting_started/downloads.html から、"Emscripten SDK Offline Installer (emsdk-1.35.0-full-64bit.exe)"をダウンロードし、インストール。
