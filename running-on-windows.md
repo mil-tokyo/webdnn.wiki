@@ -73,6 +73,6 @@ cd example/mnist
 python3 train_mnist_chainer.py
 ```
 
-カレントディレクトリにすでに述べた'python.bat`, `python3.bat`が必要。
+カレントディレクトリにすでに述べた`python.bat`, `python3.bat`が必要。
 
 各backend用のgraph descriptorが出力される。Emscripten 1.35では、`before.js`, `load-wasm-worker.js`というファイルがカレントディレクトリに追加でできるため、手動で出力ディレクトリに移動する必要がある。
