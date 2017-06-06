@@ -19,7 +19,7 @@ http://kripken.github.io/emscripten-site/docs/getting_started/downloads.html か
 http://eigen.tuxfamily.org/index.php?title=Main_Page よりEigenをダウンロードして解凍。
 
 ## python利用のための設定
-`python3`コマンドで、Anacondaでインストールされたpython環境(3.6.x)が起動しなければならない。そのため、カレントディレクトリにファイル`python.bat`を設置し、内容は以下のようにする。
+`python3`コマンドで、Anacondaでインストールされたpython環境(3.6.x)が起動しなければならない。そのため、カレントディレクトリにファイル`python3.bat`を設置し、内容は以下のようにする。
 ```
 "C:\ProgramData\Anaconda3\python.exe" %*
 ```
