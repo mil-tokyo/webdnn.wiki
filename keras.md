@@ -429,3 +429,8 @@ ZeroPadding2Dは、Conv2Dの前に置かれてpaddingを行う。特殊パター
   'inbound_nodes': [[['input_1', 0, 0, {}]]],
   'name': 'conv1'},
 ```
+
+# フォーマット詳細
+モデル構造を生成する`to_json()`は以下の場所にある。ここから情報を収集してjsonにまとめている。
+
+https://github.com/fchollet/keras/blob/8c0a8b4b0498ad96faa76ab5bae3320de28bc5b3/keras/engine/topology.py#L2594
